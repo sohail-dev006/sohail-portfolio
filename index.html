@@ -1,512 +1,553 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sohail Ahmed — Full Stack Developer</title>
-  <link rel="stylesheet" href="assets/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Sohail Ahmed — Full Stack Developer specializing in Vue.js, Laravel, PHP"/>
+<title>Sohail Ahmed · Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/style.css"/>
 </head>
-<body>
+<body data-theme="dark">
 
-  <!-- CURSOR -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-trail" id="cursorTrail"></div>
+<!-- NOISE OVERLAY -->
+<div class="noise" aria-hidden="true"></div>
 
-  <!-- LOADER -->
-  <div class="loader" id="loader">
-    <div class="loader-inner">
-      <div class="loader-text">SA<span class="loader-dot">.</span></div>
-      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+<!-- CURSOR -->
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-box">
+    <div class="loader-logo">SA</div>
+    <div class="loader-progress"><div class="loader-bar" id="loaderBar"></div></div>
+    <div class="loader-pct" id="loaderPct">0%</div>
+  </div>
+</div>
+
+<!-- CANVAS -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#" class="h-logo">
+      <span class="h-logo-sa">SA</span>
+      <span class="h-logo-dot">.</span>
+    </a>
+
+    <nav class="h-nav" id="hNav">
+      <a href="#about"      class="h-link" data-idx="01">About</a>
+      <a href="#experience" class="h-link" data-idx="02">Experience</a>
+      <a href="#projects"   class="h-link" data-idx="03">Projects</a>
+      <a href="#education"  class="h-link" data-idx="04">Education</a>
+      <a href="#contact"    class="h-link" data-idx="05">Contact</a>
+    </nav>
+
+    <div class="h-actions">
+      <button class="h-theme" id="themeBtn" aria-label="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M18.36 5.64l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="mailto:sohaildev006@gmail.com" class="h-hire">
+        <span>Hire Me</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <button class="h-burger" id="burger" aria-label="Menu">
+        <span></span><span></span>
+      </button>
     </div>
   </div>
+</header>
 
-  <!-- PARTICLES -->
-  <canvas id="particles" class="particles-canvas"></canvas>
+<!-- MOBILE DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="drawer-inner">
+    <nav class="drawer-nav">
+      <a href="#about"      onclick="closeDrawer()"><span>01</span>About</a>
+      <a href="#experience" onclick="closeDrawer()"><span>02</span>Experience</a>
+      <a href="#projects"   onclick="closeDrawer()"><span>03</span>Projects</a>
+      <a href="#education"  onclick="closeDrawer()"><span>04</span>Education</a>
+      <a href="#contact"    onclick="closeDrawer()"><span>05</span>Contact</a>
+    </nav>
+    <a href="mailto:sohaildev006@gmail.com" class="drawer-cta">Get In Touch →</a>
+  </div>
+</div>
 
-  <!-- NAV -->
-  <nav id="navbar">
-    <div class="nav-inner">
-      <a href="#hero" class="logo">SA<span>.dev</span></a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about" data-text="About">About</a></li>
-        <li><a href="#experience" data-text="Experience">Experience</a></li>
-        <li><a href="#projects" data-text="Projects">Projects</a></li>
-        <li><a href="#education" data-text="Education">Education</a></li>
-        <li><a href="#contact" data-text="Contact">Contact</a></li>
-      </ul>
-      <div class="nav-right">
-        <button class="theme-toggle" id="themeToggle" title="Toggle theme">
-          <span class="theme-icon">◐</span>
-        </button>
-        <a href="mailto:sohaildev006@gmail.com" class="nav-cta">Hire Me →</a>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-grid container">
+
+    <div class="hero-content">
+      <div class="hero-avail">
+        <span class="avail-dot"></span>
+        <span>Available for new projects</span>
       </div>
-    </div>
-  </nav>
 
-  <!-- MOBILE MENU -->
-  <div class="mobile-menu" id="mobileMenu">
-    <ul>
-      <li><a href="#about" onclick="closeMobileMenu()">About</a></li>
-      <li><a href="#experience" onclick="closeMobileMenu()">Experience</a></li>
-      <li><a href="#projects" onclick="closeMobileMenu()">Projects</a></li>
-      <li><a href="#education" onclick="closeMobileMenu()">Education</a></li>
-      <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
-    </ul>
-  </div>
+      <h1 class="hero-h1">
+        <span class="h1-line reveal-line">Full Stack</span>
+        <span class="h1-line reveal-line accent">Developer</span>
+      </h1>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-bg-text">DEVELOPER</div>
-    <div class="container hero-grid">
-      <div class="hero-left">
-        <div class="hero-tag">
-          <span class="tag-dot"></span>
-          Available for work
-        </div>
-        <h1 class="hero-name">
-          <span class="line-reveal">Sohail</span>
-          <span class="line-reveal accent-text">Ahmed</span>
-        </h1>
-        <div class="hero-role">
-          <span class="role-prefix">// </span>
-          <span class="typed-text" id="typedText"></span>
-          <span class="cursor-blink">|</span>
-        </div>
-        <p class="hero-bio">
-          Full Stack Developer with 1+ year of professional experience.
-          Specializing in <strong>Vue.js</strong>, <strong>Laravel</strong>, and scalable web architectures.
-          Based in Gilgit-Baltistan, Pakistan 🇵🇰
-        </p>
-        <div class="hero-btns">
-          <a href="#projects" class="btn-primary">
-            <span>View Projects</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a href="#contact" class="btn-ghost">Get In Touch</a>
-          <a href="assets/Sohail_Ahmed_CV.pdf" download class="btn-ghost">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            Resume
-          </a>
-        </div>
+      <p class="hero-sub">
+        Crafting scalable web apps with <em>Vue.js</em>, <em>Laravel</em> &amp; <em>PHP</em>.<br>
+        Clean code. Sharp UI. Seamless APIs.
+      </p>
+
+      <div class="hero-stack">
+        <span class="stack-item"><span class="stack-dot fe"></span>Vue.js</span>
+        <span class="stack-sep">·</span>
+        <span class="stack-item"><span class="stack-dot be"></span>Laravel</span>
+        <span class="stack-sep">·</span>
+        <span class="stack-item"><span class="stack-dot db"></span>MySQL</span>
+      </div>
+
+      <div class="hero-cta-row">
+        <a href="#projects" class="btn-prim">
+          View Projects
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
+        <a href="#contact" class="btn-sec">Let's Talk</a>
         <div class="hero-socials">
-          <a href="https://github.com/sohail-dev006" target="_blank" class="social-link">
+          <a href="https://github.com/sohail-dev006" target="_blank" class="soc-btn" aria-label="GitHub">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
           </a>
-          <a href="https://linkedin.com/in/sohail-dev006" target="_blank" class="social-link">
+          <a href="https://linkedin.com/in/sohail-dev006" target="_blank" class="soc-btn" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           </a>
         </div>
       </div>
-      <div class="hero-right">
-        <div class="code-window">
-          <div class="code-titlebar">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="code-filename">developer.js</span>
-          </div>
-          <div class="code-body">
-            <div class="code-line"><span class="ln">1</span> <span class="kw">const</span> <span class="fn">developer</span> = {</div>
-            <div class="code-line"><span class="ln">2</span>   <span class="prop">name</span>: <span class="str">"Sohail Ahmed"</span>,</div>
-            <div class="code-line"><span class="ln">3</span>   <span class="prop">role</span>: <span class="str">"Full Stack Dev"</span>,</div>
-            <div class="code-line"><span class="ln">4</span>   <span class="prop">experience</span>: <span class="str">"1+ year"</span>,</div>
-            <div class="code-line"><span class="ln">5</span>   <span class="prop">frontend</span>: [</div>
-            <div class="code-line"><span class="ln">6</span>     <span class="str">"Vue.js"</span>, <span class="str">"Quasar"</span>,</div>
-            <div class="code-line"><span class="ln">7</span>     <span class="str">"TailwindCSS"</span></div>
-            <div class="code-line"><span class="ln">8</span>   ],</div>
-            <div class="code-line"><span class="ln">9</span>   <span class="prop">backend</span>: [<span class="str">"Laravel"</span>, <span class="str">"PHP"</span>],</div>
-            <div class="code-line"><span class="ln">10</span>  <span class="prop">database</span>: <span class="str">"MySQL"</span>,</div>
-            <div class="code-line"><span class="ln">11</span>  <span class="prop">available</span>: <span class="bool">true</span></div>
-            <div class="code-line"><span class="ln">12</span> };</div>
-          </div>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-card">
-            <div class="stat-num" data-count="1">0</div>
-            <div class="stat-label">Years Exp</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num" data-count="14">0</div>
-            <div class="stat-label">Tech Skills</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num" data-count="4">0</div>
-            <div class="stat-label">Languages</div>
-          </div>
-        </div>
-      </div>
     </div>
-    <div class="scroll-indicator">
-      <span>Scroll Down</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-tag">01 — About Me</div>
-        <h2>Who I Am</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-left reveal">
-          <p>I'm a <strong>Full Stack Developer</strong> with 1+ year of professional experience, specializing in Vue.js, Quasar Framework, PHP, and Laravel.</p>
-          <p>Skilled in building responsive, dynamic web applications with clean UI/UX, strong backend logic, and smooth API integrations.</p>
-          <p>Passionate about writing maintainable code, optimizing performance, and delivering scalable web solutions. Currently pursuing <strong>BS Computer Science</strong> at Virtual University of Pakistan.</p>
-          <div class="about-info">
-            <div class="info-item">
-              <span class="info-label">Name</span>
-              <span class="info-val">Sohail Ahmed</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">DOB</span>
-              <span class="info-val">18 October 2006</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Location</span>
-              <span class="info-val">Ghanche, GB, Pakistan</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Email</span>
-              <span class="info-val"><a href="mailto:sohaildev006@gmail.com">sohaildev006@gmail.com</a></span>
-            </div>
-          </div>
-          <div class="lang-row">
-            <span class="lang-badge fluent">Urdu — Fluent</span>
-            <span class="lang-badge fluent">Balti — Fluent</span>
-            <span class="lang-badge inter">English — Intermediate</span>
-            <span class="lang-badge inter">Pashto — Intermediate</span>
-          </div>
+    <div class="hero-visual">
+      <div class="code-card">
+        <div class="cc-bar">
+          <span class="ccb-dot r"></span>
+          <span class="ccb-dot y"></span>
+          <span class="ccb-dot g"></span>
+          <span class="ccb-name">profile.ts</span>
         </div>
-        <div class="about-right reveal">
-          <div class="skills-title">// Technical Skills</div>
-          <div class="skills-categories">
-            <div class="skill-cat">
-              <div class="skill-cat-label">Frontend</div>
-              <div class="skill-chips">
-                <span class="chip fe">Vue.js</span>
-                <span class="chip fe">Quasar</span>
-                <span class="chip fe">HTML5</span>
-                <span class="chip fe">CSS3</span>
-                <span class="chip fe">JavaScript</span>
-                <span class="chip fe">TailwindCSS</span>
-                <span class="chip fe">Bootstrap</span>
-              </div>
+        <pre class="cc-code"><code><span class="ck">interface</span> <span class="ct">Developer</span> {
+                name<span class="cp">:</span> <span class="ct">string</span><span class="cp">;</span>
+                role<span class="cp">:</span> <span class="ct">string</span><span class="cp">;</span>
+                stack<span class="cp">:</span> <span class="ct">array</span>[]<span class="cp">;</span>
+              }
+
+              <span class="ck">const</span> <span class="cv">sohail</span><span class="cp">:</span> <span class="ct">Developer</span> <span class="cp">=</span> {
+                name<span class="cp">:</span> <span class="cs">"Sohail Ahmed"</span><span class="cp">,</span>
+                role<span class="cp">:</span> <span class="cs">"Full Stack Dev"</span><span class="cp">,</span>
+                stack<span class="cp">:</span> [
+                  <span class="cs">"Vue.js"</span><span class="cp">,</span> <span class="cs">"Quasar"</span><span class="cp">,</span>
+                  <span class="cs">"Laravel"</span><span class="cp">,</span> <span class="cs">"PHP"</span><span class="cp">,</span>
+                  <span class="cs">"MySQL"</span>
+                ]<span class="cp">,</span>
+                available<span class="cp">:</span> <span class="cb">true</span>
+              }<span class="cp">;</span></code></pre>
+      </div>
+
+      <div class="hero-stats-row">
+        <div class="hstat">
+          <div class="hstat-n" data-target="1">0</div>
+          <div class="hstat-l">Yr Exp</div>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <div class="hstat-n" data-target="14">0</div>
+          <div class="hstat-l">Skills</div>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <div class="hstat-n" data-target="4">0</div>
+          <div class="hstat-l">Languages</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════ ABOUT ═══════════════════ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="sec-label reveal">01 — About</div>
+    <h2 class="sec-h2 reveal">Who I Am</h2>
+
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <p>I'm a <strong>Full Stack Developer</strong> with 1+ year of hands-on professional experience. I specialize in building fast, clean, and scalable web applications using <strong>Vue.js</strong>, <strong>Quasar Framework</strong>, <strong>PHP</strong>, and <strong>Laravel</strong>.</p>
+        <p>I care deeply about performance, clean code architecture, and UI/UX details that make products feel truly polished. Currently pursuing my <strong>BS in Computer Science</strong> at Virtual University of Pakistan while continuing to grow professionally.</p>
+
+        <div class="about-meta">
+          <div class="am-row"><span class="am-k">Location</span><span class="am-v">Ghanche, Gilgit-Baltistan</span></div>
+          <div class="am-row"><span class="am-k">Email</span><a class="am-v am-link" href="mailto:sohaildev006@gmail.com">sohaildev006@gmail.com</a></div>
+          <div class="am-row"><span class="am-k">Phone</span><span class="am-v">+92 349 889 1325</span></div>
+          <div class="am-row"><span class="am-k">Status</span><span class="am-v am-open">● Open to work</span></div>
+        </div>
+
+        <div class="lang-wrap">
+          <div class="lang-chip fl">Urdu <em>Fluent</em></div>
+          <div class="lang-chip fl">Balti <em>Fluent</em></div>
+          <div class="lang-chip in">English <em>Intermediate</em></div>
+          <div class="lang-chip in">Pashto <em>Intermediate</em></div>
+        </div>
+      </div>
+
+      <div class="about-right reveal">
+        <div class="skills-wrap">
+          <div class="sk-group">
+            <div class="sk-label">Frontend</div>
+            <div class="sk-chips">
+              <span class="sk-chip fe">Vue.js</span>
+              <span class="sk-chip fe">Quasar</span>
+              <span class="sk-chip fe">HTML5</span>
+              <span class="sk-chip fe">CSS3</span>
+              <span class="sk-chip fe">JavaScript</span>
+              <span class="sk-chip fe">TailwindCSS</span>
+              <span class="sk-chip fe">Bootstrap</span>
             </div>
-            <div class="skill-cat">
-              <div class="skill-cat-label">Backend</div>
-              <div class="skill-chips">
-                <span class="chip be">PHP</span>
-                <span class="chip be">Laravel</span>
-                <span class="chip be">MySQL</span>
-                <span class="chip be">REST API</span>
-                <span class="chip be">GraphQL</span>
-              </div>
+          </div>
+          <div class="sk-group">
+            <div class="sk-label">Backend</div>
+            <div class="sk-chips">
+              <span class="sk-chip be">PHP</span>
+              <span class="sk-chip be">Laravel</span>
+              <span class="sk-chip be">MySQL</span>
+              <span class="sk-chip be">REST API</span>
+              <span class="sk-chip be">GraphQL</span>
             </div>
-            <div class="skill-cat">
-              <div class="skill-cat-label">Tools & Workflow</div>
-              <div class="skill-chips">
-                <span class="chip tool">Git</span>
-                <span class="chip tool">GitHub</span>
-                <span class="chip tool">Postman</span>
-                <span class="chip tool">Axios</span>
-                <span class="chip tool">Pinia/Vuex</span>
-                <span class="chip tool">Chart.js</span>
-                <span class="chip tool">Vue Router</span>
-              </div>
-            </div>
-            <div class="skill-cat">
-              <div class="skill-cat-label">Soft Skills</div>
-              <div class="skill-chips">
-                <span class="chip soft">Team Collaboration</span>
-                <span class="chip soft">Problem Solving</span>
-                <span class="chip soft">UI/UX Focus</span>
-              </div>
+          </div>
+          <div class="sk-group">
+            <div class="sk-label">Tools</div>
+            <div class="sk-chips">
+              <span class="sk-chip tl">Git</span>
+              <span class="sk-chip tl">GitHub</span>
+              <span class="sk-chip tl">Postman</span>
+              <span class="sk-chip tl">Axios</span>
+              <span class="sk-chip tl">Pinia/Vuex</span>
+              <span class="sk-chip tl">Chart.js</span>
+              <span class="sk-chip tl">Vue Router</span>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-tag">02 — Experience</div>
-        <h2>Work History</h2>
-      </div>
-      <div class="timeline reveal">
-        <div class="timeline-track"></div>
-        <div class="timeline-item active">
-          <div class="timeline-dot">
-            <div class="timeline-dot-inner"></div>
-          </div>
-          <div class="timeline-card">
-            <div class="tc-header">
-              <div>
-                <h3 class="tc-role">Full Stack Developer</h3>
-                <div class="tc-company">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
-                  Nodesol Corp. — Swat
-                </div>
-              </div>
-              <div class="tc-date">MAR 2024 – APR 2025</div>
-            </div>
-            <ul class="tc-bullets">
-              <li>Developed and maintained user interfaces using <strong>Vue.js</strong> and <strong>Quasar Framework</strong>.</li>
-              <li>Collaborated with backend teams to integrate <strong>RESTful APIs</strong> and enhance application functionality.</li>
-              <li>Built and maintained backend modules with <strong>PHP and Laravel</strong>, including authentication, data models, and CRUD operations.</li>
-              <li>Focused on performance optimization, responsive design, and clean UI/UX.</li>
-              <li>Contributed to cross-functional teams, ensuring seamless end-to-end project delivery.</li>
-            </ul>
-            <div class="tc-tags">
-              <span>Vue.js</span><span>Quasar</span><span>Laravel</span><span>PHP</span><span>MySQL</span><span>REST API</span>
-            </div>
+<!-- ═══════════════════ EXPERIENCE ═══════════════════ -->
+<section class="section section-alt" id="experience">
+  <div class="container">
+    <div class="sec-label reveal">02 — Experience</div>
+    <h2 class="sec-h2 reveal">Work History</h2>
+
+    <div class="exp-wrap reveal">
+      <!-- CURRENT JOB -->
+      <div class="exp-card">
+        <div class="exp-left">
+          <div class="exp-company">NXP Tech</div>
+          <div class="exp-loc">Lahore, Pakistan</div>
+          <div class="exp-period">Dec 2025 – Present</div>
+          <div class="exp-badge">Current</div>
+        </div>
+        <div class="exp-divider"></div>
+        <div class="exp-right">
+          <h3 class="exp-title">Full Stack Developer</h3>
+          <ul class="exp-list">
+            <li>Developing scalable web applications using <strong>Vue.js</strong> and <strong>Quasar Framework</strong>.</li>
+            <li>Integrating <strong>RESTful APIs</strong> and optimizing frontend-backend communication.</li>
+            <li>Building backend systems using <strong>PHP & Laravel</strong> including authentication and CRUD modules.</li>
+            <li>Improving performance, responsiveness, and UI/UX quality across projects.</li>
+            <li>Collaborating with teams for end-to-end product delivery.</li>
+          </ul>
+          <div class="exp-tags">
+            <span>Vue.js</span><span>Quasar</span><span>PHP</span>
+            <span>Laravel</span><span>MySQL</span><span>REST API</span><span>Git</span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-tag">03 — Projects</div>
-        <div class="section-header-row">
-          <h2>My Work</h2>
-          <button class="add-proj-btn" id="addProjBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-            Add Project
+      <!-- CURRENT JOB -->
+      <div class="exp-card current">
+        <div class="exp-left">
+          <div class="exp-company">Freelance / Personal Projects</div>
+          <div class="exp-loc">Remote</div>
+          <div class="exp-period">Jan 2024 – Present</div>
+          <div class="exp-badge current-badge">Currently Working</div>
+        </div>
+
+        <div class="exp-divider"></div>
+
+        <div class="exp-right">
+          <h3 class="exp-title">Full Stack Developer</h3>
+
+          <ul class="exp-list">
+            <li>Building real-world applications using <strong>Vue.js</strong> and <strong>Laravel</strong>.</li>
+            <li>Developing CRM systems, dashboards, and API-based platforms.</li>
+            <li>Improving UI/UX with responsive and modern frontend practices.</li>
+            <li>Working on performance optimization and scalable architectures.</li>
+          </ul>
+
+          <div class="exp-tags">
+            <span>Vue.js</span><span>Quasar</span><span>Laravel</span>
+            <span>PHP</span><span>MySQL</span><span>REST API</span>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- OLD JOB -->
+      <div class="exp-card">
+        <div class="exp-left">
+          <div class="exp-company">Nodesol Corp.</div>
+          <div class="exp-loc">Swat, Pakistan</div>
+          <div class="exp-period">Mar 2024 – Apr 2025</div>
+          <div class="exp-badge">Full-time</div>
+        </div>
+
+        <div class="exp-divider"></div>
+
+        <div class="exp-right">
+          <h3 class="exp-title">Full Stack Developer</h3>
+
+          <ul class="exp-list">
+            <li>Developed and maintained UIs using <strong>Vue.js</strong> and <strong>Quasar Framework</strong>.</li>
+            <li>Integrated <strong>REST APIs</strong> and GraphQL endpoints.</li>
+            <li>Built backend modules using <strong>Laravel & PHP</strong>.</li>
+            <li>Improved performance and optimized queries.</li>
+          </ul>
+
+          <div class="exp-tags">
+            <span>Vue.js</span><span>Quasar</span><span>PHP</span>
+            <span>Laravel</span><span>MySQL</span><span>REST API</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PROJECTS ═══════════════════ -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="sec-label reveal">03 — Projects</div>
+    <div class="proj-header reveal">
+      <h2 class="sec-h2" style="margin-bottom:0">My Work</h2>
+      <!-- <button class="add-btn" id="addBtn">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 4v12M4 10h12"/></svg>
+        Add Project
+      </button> -->
+    </div>
+
+    <div class="proj-filters reveal">
+      <button class="pf active" data-f="all">All</button>
+      <button class="pf" data-f="frontend">Frontend</button>
+      <button class="pf" data-f="backend">Backend</button>
+      <button class="pf" data-f="fullstack">Full Stack</button>
+    </div>
+
+    <div class="proj-grid" id="projGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ EDUCATION ═══════════════════ -->
+<section class="section section-alt" id="education">
+  <div class="container">
+    <div class="sec-label reveal">04 — Education</div>
+    <h2 class="sec-h2 reveal">Learning Path</h2>
+
+    <div class="edu-grid reveal">
+      <div class="edu-card active-card">
+        <div class="edu-yr">2024 – Present</div>
+        <div class="edu-status current">Currently Enrolled</div>
+        <div class="edu-icon-wrap">🎓</div>
+        <h3>Virtual University of Pakistan</h3>
+        <p>BS Computer Science</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-yr">2023 – 2024</div>
+        <div class="edu-status done">✓ Completed</div>
+        <div class="edu-icon-wrap">💻</div>
+        <h3>Nodesol Corp.</h3>
+        <p>Web Development Course</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-yr">2022 – 2023</div>
+        <div class="edu-status done">✓ Completed</div>
+        <div class="edu-icon-wrap">📚</div>
+        <h3>GCS Skardu, Baltistan</h3>
+        <p>Intermediate — F.Sc</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CONTACT ═══════════════════ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="sec-label reveal">05 — Contact</div>
+    <h2 class="sec-h2 reveal">Get In Touch</h2>
+
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <p class="contact-intro">I'm open to freelance work, full-time roles, and exciting collaborations. Have a project in mind? Let's build it together.</p>
+
+        <div class="contact-items">
+          <a href="tel:+923498891325" class="ci">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
+            </div>
+            <div><div class="ci-label">Phone</div><div class="ci-val">+92 349 889 1325</div></div>
+          </a>
+          <a href="mailto:sohaildev006@gmail.com" class="ci">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div><div class="ci-label">Email</div><div class="ci-val">sohaildev006@gmail.com</div></div>
+          </a>
+          <a href="https://linkedin.com/in/sohail-dev006" target="_blank" class="ci">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
+            </div>
+            <div><div class="ci-label">LinkedIn</div><div class="ci-val">sohail-dev006</div></div>
+          </a>
+          <a href="https://github.com/sohail-dev006" target="_blank" class="ci">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </div>
+            <div><div class="ci-label">GitHub</div><div class="ci-val">sohail-dev006</div></div>
+          </a>
+          <div class="ci no-link">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div><div class="ci-label">Location</div><div class="ci-val">Ghanche, GB — Pakistan</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-right reveal">
+        <form class="c-form" id="cForm" onsubmit="sendMsg(event)">
+          <div class="cf-row">
+            <div class="cf-field">
+              <label>Name</label>
+              <input type="text" id="cName" placeholder="Your full name" required/>
+            </div>
+            <div class="cf-field">
+              <label>Email</label>
+              <input type="email" id="cEmail" placeholder="you@example.com" required/>
+            </div>
+          </div>
+          <div class="cf-field">
+            <label>Subject</label>
+            <input type="text" id="cSubj" placeholder="Project inquiry / Collaboration"/>
+          </div>
+          <div class="cf-field">
+            <label>Message</label>
+            <textarea id="cMsg" placeholder="Tell me about your project…" required></textarea>
+          </div>
+          <button type="submit" class="cf-submit" id="cfSubmit">
+            <span>Send Message</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" width="16"><line x1="2" y1="2" x2="18" y2="2"/><path d="M18 2L2 18"/><path d="M10 2v16"/></svg>
           </button>
-        </div>
-      </div>
-      <div class="projects-filter reveal">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="frontend">Frontend</button>
-        <button class="filter-btn" data-filter="backend">Backend</button>
-        <button class="filter-btn" data-filter="fullstack">Full Stack</button>
-      </div>
-      <div class="projects-grid" id="projectsGrid">
-        <!-- populated by JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section id="education">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-tag">04 — Education</div>
-        <h2>Learning Path</h2>
-      </div>
-      <div class="edu-grid reveal">
-        <div class="edu-card current">
-          <div class="edu-year">2024 — Present</div>
-          <div class="edu-badge current-badge">● Currently Enrolled</div>
-          <h3 class="edu-inst">Virtual University of Pakistan</h3>
-          <div class="edu-degree">BS Computer Science</div>
-          <div class="edu-icon">🎓</div>
-        </div>
-        <div class="edu-card">
-          <div class="edu-year">2023 — 2024</div>
-          <div class="edu-badge done-badge">✓ Completed</div>
-          <h3 class="edu-inst">Nodesol Corp.</h3>
-          <div class="edu-degree">Web Development Course</div>
-          <div class="edu-icon">💻</div>
-        </div>
-        <div class="edu-card">
-          <div class="edu-year">2022 — 2023</div>
-          <div class="edu-badge done-badge">✓ Completed</div>
-          <h3 class="edu-inst">GCS Skardu, Baltistan</h3>
-          <div class="edu-degree">Intermediate (F.Sc)</div>
-          <div class="edu-icon">📚</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-tag">05 — Contact</div>
-        <h2>Get In Touch</h2>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-info reveal">
-          <h3>Let's build something<br><span class="accent-text">great together.</span></h3>
-          <p>I'm open to freelance projects, full-time opportunities, and exciting collaborations. Feel free to reach out!</p>
-          <div class="contact-links">
-            <a href="tel:03498891325" class="c-link">
-              <div class="c-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
-              </div>
-              <div>
-                <div class="c-label">Phone</div>
-                <div class="c-val">03498891325</div>
-              </div>
-            </a>
-            <a href="mailto:sohaildev006@gmail.com" class="c-link">
-              <div class="c-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              </div>
-              <div>
-                <div class="c-label">Email</div>
-                <div class="c-val">sohaildev006@gmail.com</div>
-              </div>
-            </a>
-            <a href="https://linkedin.com/in/sohail-dev006" target="_blank" class="c-link">
-              <div class="c-icon">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              </div>
-              <div>
-                <div class="c-label">LinkedIn</div>
-                <div class="c-val">linkedin.com/in/sohail-dev006</div>
-              </div>
-            </a>
-            <a href="https://github.com/sohail-dev006" target="_blank" class="c-link">
-              <div class="c-icon">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-              </div>
-              <div>
-                <div class="c-label">GitHub</div>
-                <div class="c-val">github.com/sohail-dev006</div>
-              </div>
-            </a>
-            <div class="c-link">
-              <div class="c-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              </div>
-              <div>
-                <div class="c-label">Location</div>
-                <div class="c-val">Ghanche, Gilgit-Baltistan, PK</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="contact-form-wrap reveal">
-          <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
-            <div class="form-row">
-              <div class="form-group">
-                <label>Your Name</label>
-                <input type="text" id="cf-name" placeholder="John Doe" required />
-              </div>
-              <div class="form-group">
-                <label>Email</label>
-                <input type="email" id="cf-email" placeholder="john@example.com" required />
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Subject</label>
-              <input type="text" id="cf-subject" placeholder="Project Inquiry" />
-            </div>
-            <div class="form-group">
-              <label>Message</label>
-              <textarea id="cf-msg" placeholder="Tell me about your project..." required></textarea>
-            </div>
-            <button type="submit" class="form-submit" id="formSubmit">
-              <span>Send Message</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="container footer-inner">
-      <div class="footer-logo">SA<span>.dev</span></div>
-      <div class="footer-text">© 2025 Sohail Ahmed · Crafted with passion from Gilgit-Baltistan 🇵🇰</div>
-      <div class="footer-socials">
-        <a href="https://github.com/sohail-dev006" target="_blank">GitHub</a>
-        <a href="https://linkedin.com/in/sohail-dev006" target="_blank">LinkedIn</a>
-        <a href="mailto:sohaildev006@gmail.com">Email</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ADD PROJECT MODAL -->
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal" id="modal">
-      <div class="modal-header">
-        <h3>Add New Project</h3>
-        <button class="modal-close" id="modalClose">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="form-row">
-          <div class="form-group">
-            <label>Project Title *</label>
-            <input type="text" id="p-title" placeholder="My Awesome Project" />
-          </div>
-          <div class="form-group">
-            <label>Category</label>
-            <select id="p-category">
-              <option value="fullstack">Full Stack</option>
-              <option value="frontend">Frontend</option>
-              <option value="backend">Backend</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Description *</label>
-          <textarea id="p-desc" placeholder="What does this project do?"></textarea>
-        </div>
-        <div class="form-group">
-          <label>Tech Stack (comma separated)</label>
-          <input type="text" id="p-tags" placeholder="Vue.js, Laravel, MySQL" />
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>GitHub URL</label>
-            <input type="url" id="p-github" placeholder="https://github.com/..." />
-          </div>
-          <div class="form-group">
-            <label>Live Demo URL</label>
-            <input type="url" id="p-demo" placeholder="https://..." />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Emoji Icon</label>
-            <input type="text" id="p-icon" placeholder="🚀" maxlength="2" />
-          </div>
-          <div class="form-group">
-            <label>Featured?</label>
-            <select id="p-featured">
-              <option value="false">No</option>
-              <option value="true">Yes</option>
-            </select>
-          </div>
-        </div>
-        <button class="form-submit" onclick="addProject()">
-          <span>Add Project</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
+        </form>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- TOAST -->
-  <div class="toast" id="toast">
-    <span id="toastMsg"></span>
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="f-logo">SA<span>.</span></div>
+    <div class="f-copy">© 2025 Sohail Ahmed · Crafted from Gilgit-Baltistan </div>
+    <div class="f-links">
+      <a href="https://github.com/sohail-dev006" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/sohail-dev006" target="_blank">LinkedIn</a>
+      <a href="mailto:sohaildev006@gmail.com">Email</a>
+    </div>
   </div>
+</footer>
 
-  <!-- BACK TO TOP -->
-  <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+<!-- ═══════════════════ BACK TO TOP ═══════════════════ -->
+<button class="btt" id="btt" aria-label="Back to top">
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 16V4M4 10l6-6 6 6"/></svg>
+</button>
 
-  <script src="assets/script.js"></script>
+<!-- ═══════════════════ ADD PROJECT MODAL ═══════════════════ -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modal">
+    <div class="modal-hd">
+      <h3>Add New Project</h3>
+      <button class="modal-x" id="modalX" aria-label="Close">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l12 12M16 4L4 16"/></svg>
+      </button>
+    </div>
+    <div class="modal-bd">
+      <div class="cf-row">
+        <div class="cf-field">
+          <label>Title *</label>
+          <input type="text" id="mTitle" placeholder="My Awesome Project"/>
+        </div>
+        <div class="cf-field">
+          <label>Category</label>
+          <select id="mCat">
+            <option value="fullstack">Full Stack</option>
+            <option value="frontend">Frontend</option>
+            <option value="backend">Backend</option>
+          </select>
+        </div>
+      </div>
+      <div class="cf-field">
+        <label>Description *</label>
+        <textarea id="mDesc" placeholder="Describe the project…"></textarea>
+      </div>
+      <div class="cf-field">
+        <label>Tech Stack (comma separated)</label>
+        <input type="text" id="mTags" placeholder="Vue.js, Laravel, MySQL"/>
+      </div>
+      <div class="cf-row">
+        <div class="cf-field">
+          <label>GitHub URL</label>
+          <input type="url" id="mGh" placeholder="https://github.com/…"/>
+        </div>
+        <div class="cf-field">
+          <label>Live Demo URL</label>
+          <input type="url" id="mDemo" placeholder="https://…"/>
+        </div>
+      </div>
+      <div class="cf-row">
+        <div class="cf-field">
+          <label>Emoji</label>
+          <input type="text" id="mIcon" placeholder="🚀" maxlength="2" style="max-width:100px"/>
+        </div>
+        <div class="cf-field">
+          <label>Featured?</label>
+          <select id="mFeatured">
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+          </select>
+        </div>
+      </div>
+      <button class="cf-submit" onclick="addProject()">
+        <span>Add Project</span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 4v12M4 10h12"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="assets/script.js"></script>
 </body>
 </html>
